@@ -1,0 +1,6 @@
+report:
+  fields:
+    payload:
+      required: true
+      selector:
+        object:

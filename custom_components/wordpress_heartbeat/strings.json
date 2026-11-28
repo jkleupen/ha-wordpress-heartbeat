@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WordPress Site Heartbeat",
+        "data": {
+          "webhook_id": "Webhook ID",
+          "offline_hours": "Not reporting after (hours)"
+        },
+        "data_description": {
+          "webhook_id": "Keep the generated ID, or enter an existing webhook ID. This is not the end of a hooks.nabu.casa address."
+        }
+      }
+    },
+    "error": {
+      "invalid_webhook_id": "Enter a webhook ID (at least 16 characters), not a URL.",
+      "name_in_use": "A site with this name already exists."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add_site": "Approve a new site",
+          "edit_site": "Edit a site",
+          "settings": "Settings",
+          "show_url": "Show the webhook URL"
+        }
+      },
+      "add_site": {
+        "title": "Approve a new site",
+        "data": {
+          "domain": "Domain that reported",
+          "target": "What to do",
+          "name": "Display name (new site only)"
+        }
+      },
+      "edit_site": {
+        "title": "Edit a site",
+        "data": {
+          "site": "Site"
+        }
+      },
+      "edit_details": {
+        "title": "Edit a site",
+        "data": {
+          "name": "Display name",
+          "domains": "Domains (comma separated)"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "webhook_id": "Webhook ID",
+          "offline_hours": "Not reporting after (hours)"
+        },
+        "data_description": {
+          "webhook_id": "Keep the generated ID, or enter an existing webhook ID. This is not the end of a hooks.nabu.casa address."
+        }
+      },
+      "show_url": {
+        "title": "Webhook URL",
+        "description": "Enter this under Tools > HA Site Reporter on each site. Treat it like a password.\n\n`{url}`"
+      }
+    },
+    "error": {
+      "invalid_webhook_id": "Enter a webhook ID (at least 16 characters), not a URL.",
+      "name_in_use": "A site with this name already exists."
+    },
+    "abort": {
+      "nothing_waiting": "No unknown site has reported yet. Choose Send report now in the plugin, then try again.",
+      "dismissed": "Dismissed. It will be listed again if it reports again."
+    }
+  },
+  "services": {
+    "report": {
+      "name": "Report",
+      "description": "Process a site report, the same as if it arrived on the webhook.",
+      "fields": {
+        "payload": {
+          "name": "Payload",
+          "description": "The JSON body sent by the reporter plugin."
+        }
+      }
+    }
+  }
+}
